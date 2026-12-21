@@ -1,0 +1,75 @@
+// =====================================
+// 5. LOP FACTORY
+// =====================================
+
+class ThanhPhanFactory {
+public:
+    static ThanhPhanTour* taoDichVu() {
+        cout << "\n--- CHON LOAI DICH VU ---\n";
+        cout << "1. Ve may bay\n";
+        cout << "2. Ve xe\n";
+        cout << "3. Khach san\n";
+        cout << "4. Ve tham quan\n";
+
+        int chon = nhapSo("Lua chon: ", 1, 4);
+
+        string ten = nhapChuoi("Nhap ten dich vu: ");
+
+        double gia;
+        int ngay;
+
+        if (chon == 1) {
+            string pt = nhapChuoi("Nhap phuong tien: ");
+            gia = nhapTien("Nhap gia ve: ");
+            ngay = nhapSo("Nhap thoi luong (ngay): ", 0, 365);
+
+            return new VeMayBay(ten, pt, gia, ngay);
+        }
+
+        else if (chon == 2) {
+            string pt = nhapChuoi("Nhap phuong tien: ");
+            gia = nhapTien("Nhap gia ve: ");
+            ngay = nhapSo("Nhap thoi luong (ngay): ", 0, 365);
+
+            return new VeXe(ten, pt, gia, ngay);
+        }
+
+        else if (chon == 3) {
+            gia = nhapTien("Nhap gia moi dem: ");
+            ngay = nhapSo("Nhap so dem: ", 1, 365);
+
+            return new KhachSan(ten, gia, ngay);
+        }
+
+        else {
+            gia = nhapTien("Nhap gia ve: ");
+            ngay = nhapSo("Nhap thoi luong (ngay): ", 0, 365);
+
+            return new VeThamQuan(ten, gia, ngay);
+        }
+    }
+};
+
+// =====================================
+// 6. LOP KHACH HANG
+// =====================================
+
+class KhachHang {
+private:
+    string hoTen;
+    string soDienThoai;
+    string diaChi;
+
+public:
+    void nhap() {
+        hoTen = nhapChuoi("Nhap ho ten: ");
+        soDienThoai = nhapChuoi("Nhap so dien thoai: ");
+        diaChi = nhapChuoi("Nhap dia chi: ");
+    }
+
+    void xuat() {
+        cout << "Ho ten: " << hoTen << "\n";
+        cout << "So dien thoai: " << soDienThoai << "\n";
+        cout << "Dia chi: " << diaChi << "\n";
+    }
+};
