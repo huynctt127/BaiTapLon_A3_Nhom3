@@ -1,0 +1,258 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <limits>
+using namespace std;
+
+// ==================== CAC HAM NHAP DU LIEU ====================
+
+int nhapSoNguyen(string thongBao) {
+    int n;
+    while (true) {
+        cout << thongBao;
+        cin >> n;
+        if (cin.fail()) {
+            cout << "Vui long nhap so nguyen!\n";
+            cin.clear();
+            cin.ignore(1000, '\n');
+        } else {
+            cin.ignore(1000, '\n');
+            return n;
+        }
+    }
+}
+
+double nhapTien(string thongBao) {
+    double tien;
+    while (true) {
+        cout << thongBao;
+        cin >> tien;
+        if (cin.fail()) {
+            cout << "Vui long nhap mot so!\n";
+            cin.clear();
+            cin.ignore(1000, '\n');
+        } else {
+            cin.ignore(1000, '\n');
+            if (tien >= 0) return tien;
+            cout << "Gia tien khong duoc am!\n";
+        }
+    }
+}
+
+string nhapChuoi(string thongBao) {
+    string s;
+    do {
+        cout << thongBao;
+        getline(cin, s);
+        if (s.empty()) cout << "Thong tin khong duoc de trong!\n";
+    } while (s.empty());
+    return s;
+}
+
+// ==================== LOP THANH PHAN TOUR ====================
+
+class ThanhPhanTour {
+public:
+    virtual double tinhGia() = 0;
+    virtual int thoiLuong() = 0;
+    virtual void moTa() = 0;
+    virtual ~ThanhPhanTour() {}
+};
+
+// ==================== LOP DICH VU ====================
+
+class DichVu : public ThanhPhanTour {
+protected:
+    string ten;
+public:
+    DichVu(string ten) {
+        this->ten = ten;
+    }
+
+    string getTen() {
+        return ten;
+    }
+};
+
+// Dich vu van chuyen
+class DichVuVanChuyen : public DichVu {
+protected:
+    double giaVe;
+    int soNgay;
+public:
+    DichVuVanChuyen(string ten, double gia, int ngay) : DichVu(ten) {
+        giaVe = gia;
+        soNgay = ngay;
+    }
+
+    double tinhGia() {
+        return giaVe;
+    }
+
+    int thoiLuong() {
+        return soNgay;
+    }
+
+    void moTa() {
+        cout << "Dich vu van chuyen: " << ten
+             << " | Gia: " << giaVe
+             << " | Thoi luong: " << soNgay << " ngay\n";
+    }
+};
+
+class VeMayBay : public DichVuVanChuyen {
+public:
+    VeMayBay(string ten, double gia, int ngay)
+        : DichVuVanChuyen(ten, gia, ngay) {}
+
+    void moTa() {
+        cout << "Ve may bay: " << ten
+             << " | Gia: " << giaVe
+             << " | Thoi luong: " << soNgay << " ngay\n";
+    }
+};
+
+class VeXeKhach : public DichVuVanChuyen {
+public:
+    VeXeKhach(string ten, double gia, int ngay)
+        : DichVuVanChuyen(ten, gia, ngay) {}
+
+    void moTa() {
+        cout << "Ve xe khach: " << ten
+             << " | Gia: " << giaVe
+             << " | Thoi luong: " << soNgay << " ngay\n";
+    }
+};
+
+// Dich vu khach san
+class KhachSan : public DichVu {
+private:
+    double giaDem;
+    int soDem;
+public:
+    KhachSan(string ten, double gia, int dem) : DichVu(ten) {
+        giaDem = gia;
+        soDem = dem;
+    }
+
+    double tinhGia() {
+        return giaDem * soDem;
+    }
+
+    int thoiLuong() {
+        return soDem;
+    }
+
+    void moTa() {
+        cout << "Khach san: " << ten
+             << " | Gia moi dem: " << giaDem
+             << " | So dem: " << soDem
+             << " | Thanh tien: " << tinhGia() << "\n";
+    }
+};
+
+// Dich vu ve tham quan
+class VeThamQuan : public DichVu {
+private:
+    double giaVe;
+    int soLuong;
+public:
+    VeThamQuan(string ten, double gia, int sl) : DichVu(ten) {
+        giaVe = gia;
+        soLuong = sl;
+    }
+
+    double tinhGia() {
+        return giaVe * soLuong;
+    }
+
+    int thoiLuong() {
+        return 0;
+    }
+
+    void moTa() {
+        cout << "Ve tham quan: " << ten
+             << " | Gia mot ve: " << giaVe
+             << " | So luong: " << soLuong
+             << " | Thanh tien: " << tinhGia() << "\n";
+    }
+};
+
+// ==================== LOP GOI TOUR - COMPOSITE ====================
+
+class GoiTour : public ThanhPhanTour {
+private:
+    string tenTour;
+    vector<ThanhPhanTour*> danhSach;
+public:
+    GoiTour(string ten) {
+        tenTour = ten;
+    }
+
+    string getTenTour() {
+        return tenTour;
+    }
+
+    void themThanhPhan(ThanhPhanTour* tp) {
+        danhSach.push_back(tp);
+    }
+
+    int soThanhPhan() {
+        return (int)danhSach.size();
+    }
+
+    ThanhPhanTour* layThanhPhan(int viTri) {
+        return danhSach[viTri];
+    }
+
+    // Kiem tra goi con co chua goi can tim hay khong
+    bool coChua(GoiTour* goiCanTim) {
+        if (this == goiCanTim) return true;
+
+        for (int i = 0; i < (int)danhSach.size(); i++) {
+            GoiTour* goiCon = dynamic_cast<GoiTour*>(danhSach[i]);
+            if (goiCon != NULL && goiCon->coChua(goiCanTim)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    double tinhGia() {
+        double tong = 0;
+        for (int i = 0; i < (int)danhSach.size(); i++) {
+            tong = tong + danhSach[i]->tinhGia();
+        }
+        return tong;
+    }
+
+    int thoiLuong() {
+        int tongNgay = 0;
+        for (int i = 0; i < (int)danhSach.size(); i++) {
+            int ngay = danhSach[i]->thoiLuong();
+            if (ngay > tongNgay) tongNgay = ngay;
+        }
+        return tongNgay;
+    }
+
+    void moTa() {
+        cout << "Goi tour: " << tenTour
+             << " | Tong gia: " << tinhGia()
+             << " | Thoi luong: " << thoiLuong() << " ngay\n";
+    }
+
+    void inCay(int cap = 0) {
+        for (int i = 0; i < cap; i++) cout << "    ";
+        cout << "- Goi tour: " << tenTour << "\n";
+
+        for (int i = 0; i < (int)danhSach.size(); i++) {
+            GoiTour* goiCon = dynamic_cast<GoiTour*>(danhSach[i]);
+            if (goiCon != NULL) {
+                goiCon->inCay(cap + 1);
+            } else {
+                for (int j = 0; j < cap + 1; j++) cout << "    ";
+                danhSach[i]->moTa();
+            }
+        }
+    }
+};
