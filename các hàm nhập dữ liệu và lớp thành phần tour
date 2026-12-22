@@ -1,0 +1,53 @@
+// ==================== CAC HAM NHAP DU LIEU ====================
+
+int nhapSoNguyen(string thongBao) {
+    int n;
+    while (true) {
+        cout << thongBao;
+        cin >> n;
+        if (cin.fail()) {
+            cout << "Vui long nhap so nguyen!\n";
+            cin.clear();
+            cin.ignore(1000, '\n');
+        } else {
+            cin.ignore(1000, '\n');
+            return n;
+        }
+    }
+}
+
+double nhapTien(string thongBao) {
+    double tien;
+    while (true) {
+        cout << thongBao;
+        cin >> tien;
+        if (cin.fail()) {
+            cout << "Vui long nhap mot so!\n";
+            cin.clear();
+            cin.ignore(1000, '\n');
+        } else {
+            cin.ignore(1000, '\n');
+            if (tien >= 0) return tien;
+            cout << "Gia tien khong duoc am!\n";
+        }
+    }
+}
+
+string nhapChuoi(string thongBao) {
+    string s;
+    do {
+        cout << thongBao;
+        getline(cin, s);
+        if (s.empty()) cout << "Thong tin khong duoc de trong!\n";
+    } while (s.empty());
+    return s;
+}
+// ==================== LOP THANH PHAN TOUR ====================
+
+class ThanhPhanTour {
+public:
+    virtual double tinhGia() = 0;
+    virtual int thoiLuong() = 0;
+    virtual void moTa() = 0;
+    virtual ~ThanhPhanTour() {}
+};
