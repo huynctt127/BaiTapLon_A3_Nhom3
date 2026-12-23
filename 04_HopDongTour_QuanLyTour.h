@@ -1,11 +1,6 @@
-#ifndef HOPDONGTOUR_QUANLYTOUR_H
-#define HOPDONGTOUR_QUANLYTOUR_H
-
-#include "02_GoiTour.h"
-#include "03_ThanhPhanFactory_KhachHang.h"
-#include <memory>
-#include <vector>
-#include <utility>
+#ifndef FILE_04_HOPDONG_QUANLYTOUR_H
+#define FILE_04_HOPDONG_QUANLYTOUR_H
+#include "03_Factory_KhachHang.h"
 
 // ==================== LOP HOP DONG TOUR ====================
 
@@ -13,7 +8,7 @@ class HopDongTour {
 private:
     string maHopDong;
 
-    // Hai con tro tham chieu den doi tuong do QuanLyTour quan ly.
+    // Hai con tro nay chi tham chieu den doi tuong do QuanLyTour quan ly
     KhachHang* khachHang;
     GoiTour* goiTour;
 
@@ -48,12 +43,14 @@ public:
 
 class QuanLyTour {
 private:
+    // unique_ptr la chu so huu, tu dong huy doi tuong khi QuanLyTour ket thuc
     vector<unique_ptr<ThanhPhanTour> > danhSachDichVu;
     vector<unique_ptr<GoiTour> > danhSachGoiTour;
     vector<unique_ptr<KhachHang> > danhSachKhachHang;
     vector<unique_ptr<HopDongTour> > danhSachHopDong;
 
 public:
+    // Khong can tu viet vong lap delete vi unique_ptr tu giai phong bo nho
     ~QuanLyTour() = default;
 
     void taoDichVu() {
@@ -260,4 +257,4 @@ public:
     }
 };
 
-#endif
+#endif // FILE_04_HOPDONG_QUANLYTOUR_H
