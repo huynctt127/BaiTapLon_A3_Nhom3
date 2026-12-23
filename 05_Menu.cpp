@@ -1,6 +1,9 @@
-// ==================== HAM MAIN ====================
+#include "05_Menu.h"
+#include "04_HopDong_QuanLyTour.h"
+#include <iostream>
+using namespace std;
 
-int main() {
+void chayMenu() {
     QuanLyTour quanLy;
     int chon;
 
@@ -18,27 +21,13 @@ int main() {
         chon = nhapSoNguyen("Nhap lua chon: ");
 
         switch (chon) {
-            case 1:
-                quanLy.taoDichVu();
-                break;
-            case 2:
-                quanLy.taoGoiTour();
-                break;
-            case 3:
-                quanLy.themThanhPhanVaoGoi();
-                break;
-            case 4:
-                quanLy.inDanhSachGoiTour();
-                break;
-            case 5:
-                quanLy.tinhGiaTour();
-                break;
-            case 6:
-                quanLy.lapHopDong();
-                break;
-            case 7:
-                quanLy.inDanhSachDichVu();
-                break;
+            case 1: quanLy.taoDichVu(); break;
+            case 2: quanLy.taoGoiTour(); break;
+            case 3: quanLy.themThanhPhanVaoGoi(); break;
+            case 4: quanLy.inDanhSachGoiTour(); break;
+            case 5: quanLy.tinhGiaTour(); break;
+            case 6: quanLy.lapHopDong(); break;
+            case 7: quanLy.inDanhSachDichVu(); break;
             case 0:
                 cout << "Cam on ban da su dung chuong trinh!\n";
                 break;
@@ -46,6 +35,9 @@ int main() {
                 cout << "Lua chon khong hop le! Vui long chon lai.\n";
         }
     } while (chon != 0);
+}
 
+int main() {
+    chayMenu();
     return 0;
 }
