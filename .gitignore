@@ -1,0 +1,15 @@
+# File bien dich C++
+*.o
+*.obj
+*.exe
+*.out
+
+# File tam
+*.tmp
+*.bak
+*.log
+
+# Thu muc build
+build/
+Debug/
+Release/
