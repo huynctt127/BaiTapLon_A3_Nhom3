@@ -1,11 +1,9 @@
-
-name: Build C++17
+name: Build C++11
 
 on:
   push:
     branches:
       - main
-      - Thanh-Huyền
   pull_request:
     branches:
       - main
