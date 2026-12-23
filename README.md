@@ -1,6 +1,6 @@
 # BÀI TẬP LỚN A3 – NHÓM 03
 
-# ĐỀ TÀI: XÂY DỰNG CHƯƠNG TRÌNH QUẢN LÝ TOUR DU LỊCH
+# CHỦ ĐỀ 08: QUẢN LÝ TOUR DU LỊCH
 
 ## 1. Giới thiệu đề tài
 
