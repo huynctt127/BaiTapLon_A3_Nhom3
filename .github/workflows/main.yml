@@ -1,0 +1,25 @@
+
+name: Build C++17
+
+on:
+  push:
+    branches:
+      - main
+      - Thanh-Huyền
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Compile C++ program
+        run: g++ -std=c++17 -Wall -Wextra main.cpp -o quanlytour
+
+      - name: Check build
+        run: echo "Build successful!"
