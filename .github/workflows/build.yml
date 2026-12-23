@@ -1,3 +1,4 @@
+
 name: Build C++11
 
 on:
@@ -15,6 +16,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Check source files
+        run: |
+          ls -la
+          test -n "$(find . -maxdepth 1 -name '*.cpp' -print -quit)"
 
       - name: Compile C++ program
         run: g++ -std=c++11 -Wall -Wextra *.cpp -o quanlytour
