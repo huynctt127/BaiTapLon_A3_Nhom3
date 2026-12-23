@@ -38,7 +38,6 @@ Dự án được tổ chức thành các tệp mã nguồn riêng biệt:
 | `03_ThanhPhanFactory_KhachHang.h/.cpp` | Khai báo và cài đặt các lớp liên quan đến Factory và khách hàng. |
 | `04_HopDong_QuanLyTour.h/.cpp` | Khai báo và cài đặt các lớp hợp đồng, quản lý tour. |
 | `05_Menu.h/.cpp` | Xây dựng và xử lý chức năng menu chương trình. |
-| `main.cpp` | Tệp chương trình chính, chứa hàm `main()`. |
 
 Các tệp hỗ trợ:
 
@@ -95,4 +94,3 @@ Các tệp chính của dự án bao gồm:
 - `03_ThanhPhanFactory_KhachHang.cpp`, `03_ThanhPhanFactory_KhachHang.h`: Các lớp liên quan đến Factory và khách hàng.
 - `04_HopDong_QuanLyTour.cpp`, `04_HopDong_QuanLyTour.h`: Các lớp hợp đồng và quản lý tour.
 - `05_Menu.cpp`, `05_Menu.h`: Các chức năng menu.
-- `main.cpp`: Tệp chương trình chính, chứa hàm `main()`.
