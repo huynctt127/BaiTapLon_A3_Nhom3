@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Compile C++ program
-        run: g++ -std=c++17 -Wall -Wextra main.cpp -o quanlytour
+        run: g++ -std=c++11 -Wall -Wextra *.cpp -o quanlytour
 
       - name: Check build
         run: echo "Build successful!"
