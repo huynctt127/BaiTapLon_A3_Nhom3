@@ -1,11 +1,6 @@
-#include <iostream>
-#include <string>
-#include <vector>
+#include "01_ThanhPhanTour.h"
 #include <limits>
-#include <memory>
 using namespace std;
-
-// ==================== CAC HAM NHAP DU LIEU ====================
 
 // Nhap so nguyen, kiem tra du lieu dau vao
 int nhapSoNguyen(string thongBao) {
@@ -55,17 +50,3 @@ string nhapChuoi(string thongBao) {
 
     return s;
 }
-
-// ==================== LOP THANH PHAN TOUR ====================
-
-class ThanhPhanTour {
-public:
-    // Cac phuong thuc thuan ao deu la ham chi doc du lieu
-    virtual double tinhGia() const = 0;
-    virtual int thoiLuong() const = 0;
-    virtual void moTa() const = 0;
-
-    // Ham huy ao de huy dung doi tuong cua lop dan xuat
-    virtual ~ThanhPhanTour() = default;
-};
-
